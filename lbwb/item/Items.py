@@ -9,4 +9,4 @@ class Items():
         igroup.appendGroup(item)
         return item
     
-    GREEN_BEANS = _register(Item(name="green_beans", texture_registry="lbwb", image_name="green_bean.png"), ItemGroups.BEANS)
+    GREEN_BEANS = _register(Item(name="green_beans", registry="lbwb", image_name="green_bean.png"), ItemGroups.BEANS)

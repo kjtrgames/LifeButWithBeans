@@ -17,7 +17,6 @@ class GameMainLoop():
         pygame.display.set_caption(u"もやし生活")
 
     def get_to_mainloop(self) -> None:
-        print(f"{sys.path}")
         while True:
             #"""
             events = pygame.event.get()

@@ -11,7 +11,7 @@ class Item():
     image_name: str
     image: pygame.surface.Surface
     
-    def __init__(self, name: str, texture_registry: str, image_name: str=""):
+    def __init__(self, name: str, registry: str, image_name: str=""):
 
         self.name = name
 
@@ -26,7 +26,7 @@ class Item():
             aimage_type = image_split[-1]
             del image_split
 
-        self.image = AssetLoader.loadAssetTexture(registry_name=texture_registry, texture_type="item", name=aimage_name, picture_type=aimage_type)
+        self.image = AssetLoader.loadAssetTexture(registry_name=registry, texture_type="item", name=aimage_name, picture_type=aimage_type)
         
         
     def render(self, x:int, y:int):

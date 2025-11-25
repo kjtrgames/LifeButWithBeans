@@ -4,12 +4,14 @@ from lbwb.item.Item import Item
 from lbwb.item.ItemGroup import ItemGroup
 
 class CoreData():
-    map: list[list[Plot]]
+    
+    _map: dict[tuple[int,int],Plot] =[
+                    ]
     _has_igroup: int = 0
     igroups:list[ItemGroup] = [None, None]
     
     beans:dict[str, dict[str, list[int, list[bool, bool]]]] = {}
-    #    :    :    :    :    :    :
+    #    :    :         :    :    :    :
     #    :save crops data    :    :
     #         :save crops registry
     #                   :save crops name
@@ -25,20 +27,14 @@ class CoreData():
     # Huh? "Seed is able to sale! Am not I stupid?" PLAYER CANNOT SALE SEEDS IN LBWB WORLD!! Am I stupid?
     selected_beans:str
     
-    @staticmethod
-    def setMap(new_map:list[list[Item]]) -> None: CoreData.map = new_map
+    def setMap(new_map:list[list[Item]]) -> None: CoreData._map = new_map
     
-    @staticmethod
-    def getPlotWithPos(ix:int, iy:int) -> Plot: return CoreData.map[iy][ix]
-    @staticmethod
-    def setPlotWithPos(ix:int, iy:int, new:Plot) -> None: CoreData.map[iy][ix] = new
+    def getPlotWithPos(ix:int, iy:int) -> Plot: return CoreData._map[iy][ix]
+    def setPlotWithPos(ix:int, iy:int, new:Plot) -> None: CoreData._map[iy][ix] = new
     
-    @staticmethod
     def beanRegister():
         pass
     
-    @staticmethod
-    def getMapSizeX() -> int: return len(CoreData.map[0])
-    @staticmethod
-    def getMapSizeY() -> int: return len(CoreData.map)
+    def getMapSizeX() -> int: return len(CoreData._map[0])
+    def getMapSizeY() -> int: return len(CoreData._map)
     
